@@ -1,0 +1,176 @@
+@import "tailwindcss";
+
+/* Design tokens — Figma "SR / Foundations" variables.
+   `static` keeps every variable in the output, since some are read from plain CSS / inline styles. */
+@theme static {
+  --color-ink: #172923;
+  --color-coal: #10201c;
+  --color-paper: #f6f3ec;
+  --color-cream: #ece8dc;
+  --color-sand: #d9b78d;
+  --color-line: #d4d4ca;
+  --color-gray: #506058;
+  --color-white: #fffdf7;
+  --color-green: #315947;
+  --color-red: #9d3e33;
+  --color-mint: #e2e9df;
+  --color-mist: #ccd7ce;
+  --color-rule-dark: #41544a;
+
+  --font-serif: var(--font-playfair), "Playfair Display", Georgia, serif;
+  --font-sans: var(--font-inter), Inter, system-ui, sans-serif;
+
+  --ease-sr: cubic-bezier(0.22, 1, 0.36, 1);
+  --breakpoint-xs: 26rem;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+  }
+  body {
+    @apply bg-paper font-sans text-ink antialiased;
+  }
+  ::selection {
+    @apply bg-sand text-ink;
+  }
+  :focus-visible {
+    outline: 2px solid var(--color-green);
+    outline-offset: 3px;
+  }
+}
+
+@layer components {
+  .container-sr {
+    @apply mx-auto w-full max-w-[1300px] px-5 sm:px-8 lg:px-[70px];
+  }
+  .eyebrow {
+    @apply text-[11px] font-semibold uppercase tracking-[0.08em];
+  }
+  .display {
+    @apply font-serif text-[44px] leading-[1.05] sm:text-[60px] lg:text-[76px];
+  }
+  .h-section {
+    @apply font-serif text-[34px] leading-[1.1] sm:text-[44px] lg:text-[51px];
+  }
+  .lead {
+    @apply text-[16px] leading-[1.55] text-gray sm:text-[17px];
+  }
+}
+
+/* ---------- Motion ---------- */
+/* Reveal on scroll (see components/ui/Reveal.tsx) */
+.reveal {
+  opacity: 0;
+  transform: translateY(22px);
+  transition:
+    opacity 0.7s var(--ease-sr),
+    transform 0.7s var(--ease-sr);
+  transition-delay: var(--reveal-delay, 0ms);
+}
+.reveal.is-visible {
+  opacity: 1;
+  transform: none;
+}
+
+/* Image mask reveal + settle */
+.img-reveal {
+  clip-path: inset(0 0 100% 0);
+  transition: clip-path 1s var(--ease-sr);
+}
+.img-reveal > * {
+  transform: scale(1.08);
+  transition: transform 1.4s var(--ease-sr);
+}
+.img-reveal.is-visible {
+  clip-path: inset(0 0 0 0);
+}
+.img-reveal.is-visible > * {
+  transform: scale(1);
+}
+
+/* Hero slow zoom */
+@keyframes kenburns {
+  from {
+    transform: scale(1.12);
+  }
+  to {
+    transform: scale(1);
+  }
+}
+.kenburns {
+  animation: kenburns 9s var(--ease-sr) both;
+}
+
+/* Hero line-by-line */
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(28px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+.rise {
+  animation: rise 0.9s var(--ease-sr) both;
+  animation-delay: var(--rise-delay, 0ms);
+}
+
+/* Link underline that draws in */
+.link-draw {
+  background-image: linear-gradient(currentColor, currentColor);
+  background-size: 0% 1px;
+  background-repeat: no-repeat;
+  background-position: 0 100%;
+  transition: background-size 0.35s var(--ease-sr);
+}
+.link-draw:hover,
+.link-draw:focus-visible,
+.link-draw[aria-current="page"] {
+  background-size: 100% 1px;
+}
+
+/* Tour hotspot pulse */
+@keyframes pulse-ring {
+  0% {
+    transform: scale(0.85);
+    opacity: 0.8;
+  }
+  100% {
+    transform: scale(1.6);
+    opacity: 0;
+  }
+}
+.pulse-ring {
+  animation: pulse-ring 1.8s ease-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .reveal,
+  .img-reveal,
+  .img-reveal > * {
+    opacity: 1 !important;
+    transform: none !important;
+    clip-path: none !important;
+    transition: none !important;
+  }
+  .kenburns,
+  .rise,
+  .pulse-ring {
+    animation: none !important;
+  }
+}
+
+/* Photo Sphere Viewer: blend the built-in loader with the brand */
+.psv-container {
+  background: var(--color-coal) !important;
+}
+.psv-loader {
+  color: var(--color-sand) !important;
+}
