@@ -25,6 +25,24 @@ export const floors: Floor[] = [9, 8, 7, 6, 5, 4, 3, 2].map((n) => ({
   facadePolygon: polygons[n],
 }));
 
+/** Floor-plan images are 1088×464; unit outlines below use that coordinate space. */
+export const FLOOR_PLAN = { width: 1088, height: 464 };
+
+/**
+ * Unit outlines on the floor plan, traced from the colour-coded drawing.
+ * Index = position in the stack (A33…A40 on floor 06, A49…A56 on floor 08, …).
+ */
+const planPolygons = [
+  "651,13 801,13 801,150 844,150 844,228 651,228", // A33 · 65 m²
+  "801,13 1029,13 1029,66 1075,66 1075,228 844,228 844,150 801,150", // A34 · 93 m²
+  "784,283 944,283 944,236 1073,236 1073,443 784,443", // A35 · 91 m²
+  "601,283 784,283 784,445 601,445", // A36 · 53 m²
+  "409,283 601,283 601,445 409,445", // A37 · 54 m²
+  "19,236 269,236 269,283 409,283 409,443 66,443 66,393 19,393", // A38 · 131 m²
+  "66,10 341,10 341,228 14,228 14,66 66,66", // A39 · 123 m²
+  "344,13 496,13 496,228 344,228", // A40 · 56 m²
+];
+
 /** The eight unit positions on a typical floor (from the floor 06 list in Figma). */
 const stack: { area: number; rooms: number }[] = [
   { area: 65, rooms: 1 },
@@ -55,6 +73,7 @@ export const apartments: Apartment[] = floors
         availability: "sold" as const,
         // Unit drawings exist for the floor 06 stack (A33–A40); other floors share the same stack.
         plan: asset(`/images/plans/apt${33 + i}.png`),
+        planPolygon: planPolygons[i],
         tourId: id === "A38" ? "oscar-a38" : undefined,
       };
     }),

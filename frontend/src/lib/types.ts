@@ -43,6 +43,8 @@ export interface Apartment {
   rooms: number;
   availability: Availability;
   plan: string;
+  /** SVG points of the unit on its floor-plan image (FLOOR_PLAN coordinate space). */
+  planPolygon?: string;
   /** Id of an illustrative 360° tour for this unit, if one exists. */
   tourId?: string;
 }
