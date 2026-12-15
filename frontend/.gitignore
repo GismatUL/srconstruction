@@ -1,0 +1,13 @@
+node_modules/
+.next/
+out/
+next-env.d.ts
+*.tsbuildinfo
+.env
+.env.local
+
+# Downloaded by `npm run assets` (see README)
+public/images/*
+!public/images/.gitkeep
+public/panoramas/*
+!public/panoramas/.gitkeep
