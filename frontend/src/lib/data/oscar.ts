@@ -1,11 +1,12 @@
 import type { Apartment, Floor } from "@/lib/types";
+import { asset } from "@/lib/asset";
 
 /**
  * Oscar · Block A — facade, floors and apartments.
  * Facade polygons come from the Figma "Facade hotspot / floor NN" vectors, in the
  * 760×617 coordinate space of the elevation drawing (/images/building.jpg, cover-cropped).
  */
-export const ELEVATION = { width: 760, height: 617, image: "/images/building.jpg" };
+export const ELEVATION = { width: 760, height: 617, image: asset("/images/building.jpg") };
 
 const polygons: Record<number, string> = {
   2: "25.6,499.2 127.6,492.0 166.4,493.3 185.5,488.7 726.4,503.2 726.4,547.2 184.9,541.3 164.5,547.2 125.0,549.9 24.3,551.9",
@@ -20,7 +21,7 @@ const polygons: Record<number, string> = {
 
 export const floors: Floor[] = [9, 8, 7, 6, 5, 4, 3, 2].map((n) => ({
   number: n,
-  plan: `/images/plans/floor${n}.png`,
+  plan: asset(`/images/plans/floor${n}.png`),
   facadePolygon: polygons[n],
 }));
 
@@ -53,7 +54,7 @@ export const apartments: Apartment[] = floors
         // TODO: load live availability from the sales API. Figma marks every unit as sold.
         availability: "sold" as const,
         // Unit drawings exist for the floor 06 stack (A33–A40); other floors share the same stack.
-        plan: `/images/plans/apt${33 + i}.png`,
+        plan: asset(`/images/plans/apt${33 + i}.png`),
         tourId: id === "A38" ? "oscar-a38" : undefined,
       };
     }),

@@ -3,6 +3,7 @@ import Image from "next/image";
 import { ConsultationCallout } from "@/components/sections/ConsultationCallout";
 import { SectionIntro } from "@/components/sections/SectionIntro";
 import { Reveal } from "@/components/ui/Reveal";
+import { asset } from "@/lib/asset";
 
 export const metadata: Metadata = {
   title: "About",
@@ -40,7 +41,7 @@ export default function AboutPage() {
           text="We develop and build residential projects in Azerbaijan, from the initial design concept through construction."
         />
         <Reveal variant="image" className="relative aspect-[1140/490] overflow-hidden">
-          <Image src="/images/studio.jpg" alt="SR Development team at work" fill priority sizes="100vw" className="object-cover" />
+          <Image src={asset("/images/studio.jpg")} alt="SR Development team at work" fill priority sizes="100vw" className="object-cover" />
         </Reveal>
       </section>
 

@@ -121,7 +121,7 @@ export function VirtualTour({ tour, backHref, consultationHref, windowViewHref, 
         await api.viewer.setPanorama(url, {
           position: { yaw: nextYaw, pitch: 0 },
           zoom: 20,
-          transition: reduce ? false : 700,
+          transition: reduce ? false : { speed: 700 },
           showLoader: false,
         });
         setVpId(id);
@@ -158,7 +158,7 @@ export function VirtualTour({ tour, backHref, consultationHref, windowViewHref, 
     if (!api) return;
     const pos = api.viewer.getPosition();
     api.viewer
-      .setPanorama(panoramaUrl, { position: pos, transition: prefersReducedMotion() ? false : 500, showLoader: false })
+      .setPanorama(panoramaUrl, { position: pos, transition: prefersReducedMotion() ? false : { speed: 500 }, showLoader: false })
       .catch(() => {});
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [empty]);

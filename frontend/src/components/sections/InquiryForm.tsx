@@ -12,6 +12,10 @@ interface InquiryFormProps {
   submitLabel: string;
 }
 
+/** Static preview (GitHub Pages) has no /api route; set NEXT_PUBLIC_INQUIRY_URL to post to a real backend. */
+const ENDPOINT =
+  process.env.NEXT_PUBLIC_INQUIRY_URL || (process.env.NEXT_PUBLIC_STATIC_EXPORT ? "" : "/api/inquiry");
+
 const field =
   "min-h-[50px] w-full rounded-[5px] border bg-white px-[17px] py-[10px] text-[14px] text-ink placeholder:text-gray transition-colors duration-[180ms] focus:border-green focus:outline-none";
 
@@ -40,10 +44,15 @@ export function InquiryForm({ source, defaultTopic, apartment, submitLabel }: In
       document.getElementById(`${id}-${Object.keys(errs)[0]}`)?.focus();
       return;
     }
+    if (!ENDPOINT) {
+      setServerError("This preview can’t send messages yet. Please call *1144 or email info@srdevelopment.az.");
+      setStatus("error");
+      return;
+    }
     setStatus("sending");
     setServerError("");
     try {
-      const res = await fetch("/api/inquiry", {
+      const res = await fetch(ENDPOINT, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(payload),

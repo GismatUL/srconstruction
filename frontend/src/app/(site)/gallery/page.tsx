@@ -9,10 +9,7 @@ export const metadata: Metadata = {
   description: "Exteriors, courtyards and perspectives from the SR Development portfolio.",
 };
 
-export default async function GalleryPage({ searchParams }: { searchParams: Promise<{ project?: string }> }) {
-  const { project } = await searchParams;
-  const initial = projects.some((p) => p.slug === project) ? project! : "all";
-
+export default function GalleryPage() {
   return (
     <section className="container-sr space-y-6 py-[65px]">
       <SectionIntro
@@ -24,7 +21,6 @@ export default async function GalleryPage({ searchParams }: { searchParams: Prom
       <GalleryGrid
         images={gallery}
         projects={projects.map((p) => ({ slug: p.slug, name: p.name, district: p.district }))}
-        initial={initial}
       />
     </section>
   );

@@ -8,6 +8,8 @@
  * Angles are in radians: yaw 0 = panorama centre, positive = right; pitch negative = down.
  */
 
+import { asset } from "@/lib/asset";
+
 export interface TourLink {
   /** Target viewpoint id. */
   to: string;
@@ -55,7 +57,7 @@ export interface Tour {
   rooms: TourRoom[];
 }
 
-const p = (id: string) => `/panoramas/${id}.jpg`;
+const p = (id: string) => asset(`/panoramas/${id}.jpg`);
 const DOWN = -0.32;
 
 export const tours: Tour[] = [
@@ -65,7 +67,7 @@ export const tours: Tour[] = [
     apartmentId: "A38",
     title: "Oscar · Apartment A38",
     subtitle: "Floor 06 · 4 rooms · 131 m²",
-    minimap: "/images/plans/a38-minimap.png",
+    minimap: asset("/images/plans/a38-minimap.png"),
     facts: [
       { label: "Area", value: "131 m²" },
       { label: "Rooms", value: "4" },
@@ -76,7 +78,7 @@ export const tours: Tour[] = [
       {
         id: "zal",
         name: "Zal",
-        thumbnail: "/images/tour/zal.jpg",
+        thumbnail: asset("/images/tour/zal.jpg"),
         viewpoints: [
           {
             id: "zal-1",
@@ -123,7 +125,7 @@ export const tours: Tour[] = [
       {
         id: "metbex",
         name: "Mətbəx",
-        thumbnail: "/images/tour/metbex.jpg",
+        thumbnail: asset("/images/tour/metbex.jpg"),
         viewpoints: [
           {
             id: "metbex-1",
@@ -149,7 +151,7 @@ export const tours: Tour[] = [
       {
         id: "yataq-1",
         name: "Yataq otağı 1",
-        thumbnail: "/images/tour/yataq-1.jpg",
+        thumbnail: asset("/images/tour/yataq-1.jpg"),
         viewpoints: [
           {
             id: "yataq-1-1",
@@ -174,7 +176,7 @@ export const tours: Tour[] = [
       {
         id: "sq",
         name: "S/Q",
-        thumbnail: "/images/tour/sq.jpg",
+        thumbnail: asset("/images/tour/sq.jpg"),
         viewpoints: [
           {
             id: "sq-1",
@@ -199,7 +201,7 @@ export const tours: Tour[] = [
       {
         id: "eyvan",
         name: "Eyvan",
-        thumbnail: "/images/tour/eyvan.jpg",
+        thumbnail: asset("/images/tour/eyvan.jpg"),
         viewpoints: [
           {
             id: "eyvan-1",
@@ -224,7 +226,7 @@ export const tours: Tour[] = [
       {
         id: "yataq-2",
         name: "Yataq otağı 2",
-        thumbnail: "/images/tour/yataq-2.jpg",
+        thumbnail: asset("/images/tour/yataq-2.jpg"),
         viewpoints: [
           {
             id: "yataq-2-1",
@@ -250,7 +252,7 @@ export const tours: Tour[] = [
       {
         id: "yataq-3",
         name: "Yataq otağı 3",
-        thumbnail: "/images/tour/yataq-3.jpg",
+        thumbnail: asset("/images/tour/yataq-3.jpg"),
         viewpoints: [
           {
             id: "yataq-3-1",
@@ -276,7 +278,7 @@ export const tours: Tour[] = [
       {
         id: "holl",
         name: "Holl",
-        thumbnail: "/images/tour/holl.jpg",
+        thumbnail: asset("/images/tour/holl.jpg"),
         viewpoints: [
           {
             id: "holl-1",

@@ -10,6 +10,7 @@ import { StatusBadge, TourBadge } from "@/components/ui/Badges";
 import { ButtonLink } from "@/components/ui/Button";
 import { Reveal } from "@/components/ui/Reveal";
 import { getProject, projects } from "@/lib/data/projects";
+import { asset } from "@/lib/asset";
 
 type Params = Promise<{ slug: string }>;
 
@@ -69,7 +70,7 @@ export default async function ProjectPage({ params }: { params: Params }) {
         <section className="bg-coal text-white">
           <div className="container-sr grid items-center gap-7 py-[65px] md:grid-cols-2">
             <Reveal variant="image" className="relative aspect-[556/384] overflow-hidden">
-              <Image src="/images/building.jpg" alt={`${project.name} building`} fill sizes="(min-width: 768px) 50vw, 100vw" className="object-cover" />
+              <Image src={asset("/images/building.jpg")} alt={`${project.name} building`} fill sizes="(min-width: 768px) 50vw, 100vw" className="object-cover" />
             </Reveal>
             <div className="space-y-4">
               <SectionIntro

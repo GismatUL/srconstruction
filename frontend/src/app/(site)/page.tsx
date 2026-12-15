@@ -9,6 +9,7 @@ import { ButtonLink } from "@/components/ui/Button";
 import { Reveal } from "@/components/ui/Reveal";
 import { articles } from "@/lib/data/journal";
 import { featuredProjectSlugs, projects } from "@/lib/data/projects";
+import { asset } from "@/lib/asset";
 
 export default function HomePage() {
   const featured = featuredProjectSlugs.map((s) => projects.find((p) => p.slug === s)!);
@@ -16,7 +17,7 @@ export default function HomePage() {
   return (
     <>
       <Hero
-        image="/images/central.jpg"
+        image={asset("/images/central.jpg")}
         imageAlt="Central Towers residential towers in Baku"
         eyebrow="01 / Residential development"
         title={
@@ -54,7 +55,7 @@ export default function HomePage() {
       <section className="bg-coal text-white">
         <div className="container-sr grid items-center gap-9 py-[65px] md:grid-cols-2">
           <Reveal variant="image" className="relative aspect-[552/370] overflow-hidden">
-            <Image src="/images/building.jpg" alt="Oscar building facade" fill sizes="(min-width: 768px) 50vw, 100vw" className="object-cover" />
+            <Image src={asset("/images/building.jpg")} alt="Oscar building facade" fill sizes="(min-width: 768px) 50vw, 100vw" className="object-cover" />
           </Reveal>
           <div className="space-y-4">
             <SectionIntro

@@ -40,7 +40,7 @@ export function WindowViewer({ view, projectName, backHref, floorHref, initialFl
     const url = bandFor(view, floor).panorama;
     const position = { yaw: api.viewer.getPosition().yaw, pitch: pitchFor(floor) };
     if (api.viewer.config.panorama !== url) {
-      api.viewer.setPanorama(url, { position, transition: reduce ? false : 700, showLoader: false }).catch(() => {});
+      api.viewer.setPanorama(url, { position, transition: reduce ? false : { speed: 700 }, showLoader: false }).catch(() => {});
     } else if (reduce) {
       api.viewer.rotate(position);
     } else {

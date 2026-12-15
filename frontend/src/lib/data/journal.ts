@@ -1,4 +1,5 @@
 import type { Article, JournalCategory } from "@/lib/types";
+import { asset } from "@/lib/asset";
 
 export const categoryLabels: Record<JournalCategory, string> = {
   "buying-guides": "Buying guide",
@@ -20,7 +21,7 @@ export const articles: Article[] = [
     excerpt: "How transport, daily amenities and the surrounding neighborhood shape life at home.",
     category: "buying-guides",
     date: "2024-08-27",
-    image: "/images/news1.jpg",
+    image: asset("/images/news1.jpg"),
     sections: [
       {
         heading: "Start with the daily commute",
@@ -54,7 +55,7 @@ export const articles: Article[] = [
     excerpt: "A closer look at a residential address near Central Park.",
     category: "project-stories",
     date: "2024-08-27",
-    image: "/images/news2.jpg",
+    image: asset("/images/news2.jpg"),
     // TODO: replace with the full article text from the client.
     sections: [
       {
@@ -77,7 +78,7 @@ export const articles: Article[] = [
     excerpt: "A practical checklist before you make a decision.",
     category: "buying-guides",
     date: "2023-05-25",
-    image: "/images/news3.jpg",
+    image: asset("/images/news3.jpg"),
     // TODO: replace with the full article text from the client.
     sections: [
       {
@@ -104,7 +105,7 @@ export const articles: Article[] = [
     excerpt: "What insulation contributes to comfort and building performance.",
     category: "construction",
     date: "2023-05-24",
-    image: "/images/news4.jpg",
+    image: asset("/images/news4.jpg"),
     // TODO: replace with the full article text from the client.
     sections: [
       {
