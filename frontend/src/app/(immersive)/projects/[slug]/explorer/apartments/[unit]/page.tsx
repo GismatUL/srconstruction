@@ -98,7 +98,7 @@ export default async function ApartmentPage({ params }: { params: Params }) {
               {sold ? "Ask about similar homes" : "Request this apartment"}
             </ButtonLink>
             <Link href={floorHref} className={buttonClass("outline", "min-h-11")}>
-              Back to {floorLabel.toLowerCase()}
+              Back to {floorLabel}
             </Link>
             <div className="flex gap-1.5">
               {prev && (
