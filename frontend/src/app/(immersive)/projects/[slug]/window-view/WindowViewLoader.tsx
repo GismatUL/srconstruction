@@ -2,6 +2,7 @@
 
 import { WindowViewer } from "@/components/tour/WindowViewer";
 import type { WindowView } from "@/lib/data/tour";
+import { useQuery } from "@/lib/useQuery";
 
 /** Client wrapper so the floor link builder (a function) never crosses the server/client boundary. */
 export function WindowViewLoader({
@@ -9,14 +10,15 @@ export function WindowViewLoader({
   projectName,
   projectSlug,
   hasExplorer,
-  initialFloor,
 }: {
   view: WindowView;
   projectName: string;
   projectSlug: string;
   hasExplorer: boolean;
-  initialFloor: number;
 }) {
+  const query = useQuery();
+  if (!query) return <div className="fixed inset-0 bg-coal" aria-busy="true" />;
+  const initialFloor = Number(query.get("floor")) || view.floors[Math.floor(view.floors.length / 2)];
   const explorer = `/projects/${projectSlug}/explorer`;
   return (
     <WindowViewer

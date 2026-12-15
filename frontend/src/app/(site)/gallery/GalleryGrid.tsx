@@ -5,15 +5,21 @@ import { useCallback, useEffect, useRef, useState, type CSSProperties } from "re
 import { FilterBar } from "@/components/ui/FilterBar";
 import { Reveal } from "@/components/ui/Reveal";
 import type { GalleryImage } from "@/lib/types";
+import { useQuery } from "@/lib/useQuery";
 
 interface Props {
   images: GalleryImage[];
   projects: { slug: string; name: string; district: string }[];
-  initial: string;
 }
 
-export function GalleryGrid({ images, projects, initial }: Props) {
-  const [filter, setFilter] = useState(initial);
+export function GalleryGrid({ images, projects }: Props) {
+  const [filter, setFilter] = useState("all");
+  const query = useQuery();
+  // ?project=oscar pre-filters (links from project pages)
+  useEffect(() => {
+    const p = query?.get("project");
+    if (p && projects.some((x) => x.slug === p)) setFilter(p);
+  }, [query, projects]);
   const [open, setOpen] = useState<number | null>(null);
   const [origin, setOrigin] = useState<DOMRect | null>(null);
   const closeRef = useRef<HTMLButtonElement>(null);

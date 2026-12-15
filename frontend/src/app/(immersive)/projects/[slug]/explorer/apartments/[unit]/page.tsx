@@ -9,6 +9,7 @@ import { Reveal } from "@/components/ui/Reveal";
 import { apartments, getApartment, pad2 } from "@/lib/data/oscar";
 import { getProject, projects } from "@/lib/data/projects";
 import { getTour, getWindowView } from "@/lib/data/tour";
+import { asset } from "@/lib/asset";
 
 type Params = Promise<{ slug: string; unit: string }>;
 
@@ -131,7 +132,7 @@ export default async function ApartmentPage({ params }: { params: Params }) {
                 <p className="text-[15px] text-gray">Floor {pad2(apt.floor)} · example outlook</p>
               </div>
               <div className="relative aspect-[320/147] overflow-hidden bg-coal">
-                <Image src="/images/tour/height-study.jpg" alt="Illustrative outlook from the building" fill sizes="320px" className="object-cover" />
+                <Image src={asset("/images/tour/height-study.jpg")} alt="Illustrative outlook from the building" fill sizes="320px" className="object-cover" />
               </div>
               <div className="p-[18px]">
                 <ButtonLink href={`/projects/${project.slug}/window-view?floor=${apt.floor}`} variant="outline">

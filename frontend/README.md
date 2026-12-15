@@ -14,12 +14,20 @@ npm run assets                  # download images + 360° panoramas into /public
 npm run dev                     # http://localhost:3000
 ```
 
-`npm run assets` downloads:
+`npm run assets` downloads what isn't in the repo yet:
 
 - **Photos, floor/unit plans and tour thumbnails** from the Figma file → `public/images/` (needs a read-only Figma personal access token in `FIGMA_TOKEN`).
 - **Equirectangular 360° panoramas** from [Poly Haven](https://polyhaven.com) (CC0) → `public/panoramas/`.
 
-Both folders are git-ignored. For production, put the real files in place (or point the data files at a CDN).
+Images are committed to the repo; panoramas are git-ignored and downloaded at build time.
+
+## Deploy (GitHub Pages)
+
+`.github/workflows/frontend-pages.yml` builds a static export (`GITHUB_PAGES=true` → `output: "export"`, base path `/srconstruction`) and deploys it on every push to `main` that touches `frontend/`. Pull requests only build. Run it by hand from **Actions → Frontend · build & deploy → Run workflow**.
+
+Live: https://gismatul.github.io/srconstruction/
+
+The static site has no server, so `/api/inquiry` isn't deployed there; the forms show a "call *1144" message unless `NEXT_PUBLIC_INQUIRY_URL` points at a real endpoint (e.g. the Laravel API). On a Node host (`npm run build && npm start`, Vercel, etc.) the API route works as before.
 
 ## Routes
 

@@ -7,6 +7,7 @@ import { useEffect, useRef, useState } from "react";
 import { mainNav } from "@/lib/data/site";
 import { ButtonLink } from "@/components/ui/Button";
 import { Logo } from "./Logo";
+import { asset } from "@/lib/asset";
 
 export function SiteHeader() {
   const pathname = usePathname();
@@ -137,7 +138,7 @@ export function SiteHeader() {
           </div>
           <div className="hidden lg:block">
             <div className="relative aspect-[554/475] overflow-hidden bg-ink">
-              <Image src="/images/central.jpg" alt="Central Towers, Baku" fill sizes="50vw" className="object-cover" />
+              <Image src={asset("/images/central.jpg")} alt="Central Towers, Baku" fill sizes="50vw" className="object-cover" />
             </div>
             <p className="eyebrow mt-4 text-sand">Baku / Central Towers</p>
           </div>

@@ -3,6 +3,7 @@ import type { Metadata, Viewport } from "next";
 import { Inter, Playfair_Display } from "next/font/google";
 import { site } from "@/lib/data/site";
 import "./globals.css";
+import { asset } from "@/lib/asset";
 
 const inter = Inter({ subsets: ["latin", "latin-ext"], variable: "--font-inter", display: "swap" });
 const playfair = Playfair_Display({
@@ -18,7 +19,7 @@ export const metadata: Metadata = {
     template: `%s · ${site.name}`,
   },
   description: "Thoughtfully planned homes and neighborhoods in Baku, Azerbaijan.",
-  openGraph: { siteName: site.name, type: "website", images: ["/images/central.jpg"] },
+  openGraph: { siteName: site.name, type: "website", images: [asset("/images/central.jpg")] },
 };
 
 export const viewport: Viewport = {
