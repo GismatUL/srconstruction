@@ -36,9 +36,9 @@ The static site has no server, so `/api/inquiry` isn't deployed there; the forms
 | `/` | 01 — Home |
 | `/projects` | 02 — Projects (status filter) |
 | `/projects/[slug]` | 03 — Oscar, 14 — Central Towers, 15 — Ahmadli Park, 16 — Teras Park |
-| `/projects/oscar/explorer` | 04 — Building explorer (clickable facade polygons + floor rail) |
-| `/projects/oscar/explorer/floors/[floor]` | 05 — Floor plan (unit list + 360° pins) |
-| `/projects/oscar/explorer/apartments/[unit]` | 06 — Apartment (plan, details, tour + window-view cards) |
+| `/projects/[slug]/explorer` | 04 — Building explorer: clickable floor outlines on the facade, block tabs + floor rail (all 4 projects) |
+| `/projects/[slug]/explorer/[block]/[floor]` | 05 — Floor plan: hoverable apartment outlines + unit list, floor up/down, block switch |
+| `/projects/[slug]/explorer/apartments/[unit]` | 06 — Apartment (e.g. `B29`): plan, area, rooms, availability, prev/next |
 | `/projects/oscar/tour` | 17 — Virtual tour (`?room=zal` or `?vp=zal-2`) |
 | `/projects/oscar/window-view` | 18 — Window view (`?floor=6`) |
 | `/about` | 07 — About |
@@ -58,6 +58,16 @@ src/
   components/        layout, ui, sections, explorer, tour
   lib/data/          all content (projects, Oscar floors/apartments, journal, gallery, tour)
 ```
+
+### Apartment data
+
+`src/lib/data/live/*.json` holds every project's blocks, floors and apartments (facade floor outlines,
+floor-plan apartment outlines, area, rooms, sold/available), synced from the current
+srdevelopment.az *Mənzil seçimi* pages: Central Towers (3 blocks, 201 units), Oscar (64),
+Ahmadli Park (3 blocks, 160) and Teras Park (8 blocks, 414). `src/lib/data/explorer.ts` turns it into
+typed data. Facade, floor-plan and apartment-plan images are loaded from the SR media server
+(`NEXT_PUBLIC_MEDIA_URL`, default `https://srdevelopment.az`). Most Teras Park units have no
+published unit drawing; their page highlights the unit on the floor plan instead.
 
 Content is typed local data for now. To move to the Laravel API, replace the functions in `src/lib/data/*` (e.g. `getProject`, `apartmentsOnFloor`) with `fetch` calls — the pages only use those functions.
 

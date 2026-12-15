@@ -55,6 +55,7 @@ export const projects: Project[] = [
       },
     ],
     consultationTitle: "Have a question about Central Towers?",
+    explorer: true,
   },
   {
     slug: "ahmadli-park",
@@ -78,6 +79,7 @@ export const projects: Project[] = [
       },
     ],
     consultationTitle: "Have a question about Ahmadli Park?",
+    explorer: true,
   },
   {
     slug: "teras-park",
@@ -101,6 +103,7 @@ export const projects: Project[] = [
       },
     ],
     consultationTitle: "Have a question about Teras Park?",
+    explorer: true,
   },
 ];
 

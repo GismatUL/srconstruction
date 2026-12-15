@@ -9,8 +9,8 @@ import { SectionIntro } from "@/components/sections/SectionIntro";
 import { StatusBadge, TourBadge } from "@/components/ui/Badges";
 import { ButtonLink } from "@/components/ui/Button";
 import { Reveal } from "@/components/ui/Reveal";
+import { explorerStats, getExplorer } from "@/lib/data/explorer";
 import { getProject, projects } from "@/lib/data/projects";
-import { asset } from "@/lib/asset";
 
 type Params = Promise<{ slug: string }>;
 
@@ -31,6 +31,8 @@ export async function generateMetadata({ params }: { params: Params }): Promise<
 export default async function ProjectPage({ params }: { params: Params }) {
   const project = getProject((await params).slug);
   if (!project) notFound();
+  const explorer = project.explorer ? getExplorer(project.slug) : undefined;
+  const stats = explorer ? explorerStats(explorer) : undefined;
   const tourHref = project.tourId ? `/projects/${project.slug}/tour` : undefined;
   let n = 1;
   const num = () => String(n++).padStart(2, "0");
@@ -66,11 +68,11 @@ export default async function ProjectPage({ params }: { params: Params }) {
         </div>
       </section>
 
-      {project.explorer && (
+      {explorer && stats && (
         <section className="bg-coal text-white">
           <div className="container-sr grid items-center gap-7 py-[65px] md:grid-cols-2">
             <Reveal variant="image" className="relative aspect-[556/384] overflow-hidden">
-              <Image src={asset("/images/building.jpg")} alt={`${project.name} building`} fill sizes="(min-width: 768px) 50vw, 100vw" className="object-cover" />
+              <Image src={explorer.facade.src} alt={`${project.name} facade`} fill sizes="(min-width: 768px) 50vw, 100vw" className="object-cover" />
             </Reveal>
             <div className="space-y-4">
               <SectionIntro
@@ -79,6 +81,13 @@ export default async function ProjectPage({ params }: { params: Params }) {
                 title="From facade to floor plan."
                 text="Choose a floor directly on the building. Then select a home to see its plan and specifications."
               />
+              <Reveal delay={100}>
+                <p className="text-[13px] font-semibold text-mist">
+                  {stats.blocks > 1 ? `${stats.blocks} blocks · ` : ""}
+                  {stats.floors} floors · {stats.apartments} apartments ·{" "}
+                  <span className="text-sand">{stats.available > 0 ? `${stats.available} available` : "sold out"}</span>
+                </p>
+              </Reveal>
               <Reveal delay={150}>
                 <ButtonLink href={`/projects/${project.slug}/explorer`} variant="light">
                   Choose a floor

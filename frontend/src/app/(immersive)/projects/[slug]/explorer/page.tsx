@@ -1,15 +1,17 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { ExplorerShell } from "@/components/explorer/ExplorerShell";
-import { FacadeSelector } from "@/components/explorer/FacadeSelector";
-import { apartments, ELEVATION, floors } from "@/lib/data/oscar";
-import { getProject, projects } from "@/lib/data/projects";
+import { FacadeSelector, type FacadeFloor } from "@/components/explorer/FacadeSelector";
+import { explorerHref, explorerSlugs, getExplorer } from "@/lib/data/explorer";
+import { getProject } from "@/lib/data/projects";
 import { getWindowView } from "@/lib/data/tour";
 
 type Params = Promise<{ slug: string }>;
 
+export const dynamicParams = false;
+
 export function generateStaticParams() {
-  return projects.filter((p) => p.explorer).map((p) => ({ slug: p.slug }));
+  return explorerSlugs().map((slug) => ({ slug }));
 }
 
 export async function generateMetadata({ params }: { params: Params }): Promise<Metadata> {
@@ -18,30 +20,41 @@ export async function generateMetadata({ params }: { params: Params }): Promise<
 }
 
 export default async function ExplorerPage({ params }: { params: Params }) {
-  const project = getProject((await params).slug);
-  if (!project?.explorer) notFound();
+  const { slug } = await params;
+  const project = getProject(slug);
+  const ex = getExplorer(slug);
+  if (!project || !ex) notFound();
+
+  // Only the facade outlines and counts go to the client, not every apartment shape.
+  const floors: FacadeFloor[] = ex.blocks.flatMap((b) =>
+    b.floors.map((f) => ({
+      block: b.id,
+      number: f.number,
+      polygon: f.facadePolygon,
+      href: explorerHref.floor(slug, b.id, f.number),
+      apartments: f.apartments.length,
+      available: f.apartments.filter((a) => a.availability === "available").length,
+    })),
+  );
+  const blocks = ex.blocks.map((b) => b.id);
 
   return (
     <ExplorerShell
-      projectSlug={project.slug}
+      projectSlug={slug}
       projectName={project.name}
       step={1}
-      back={{ href: `/projects/${project.slug}`, label: `${project.name} project` }}
-      meta={`${project.name} / Block A   •   01 / 03`}
+      back={{ href: `/projects/${slug}`, label: `${project.name} project` }}
+      meta={`${project.name} / ${blocks.length > 1 ? `Blocks ${blocks.join(", ")}` : `Block ${blocks[0]}`}   •   01 / 03`}
       title="Choose a floor"
       text="Select a floor on the facade or use the floor controls."
-      stepHrefs={{ building: `/projects/${project.slug}/explorer` }}
+      stepHrefs={{ building: explorerHref.building(slug) }}
     >
       <FacadeSelector
-        projectSlug={project.slug}
-        image={ELEVATION.image}
-        width={ELEVATION.width}
-        height={ELEVATION.height}
+        projectName={project.name}
+        facade={ex.facade}
         floors={floors}
-        storeys={Number(project.stats.find((s) => s.label === "Storeys")?.value ?? floors.length)}
-        totalApartments={apartments.length}
-        hasWindowView={!!getWindowView(project.slug)}
-        initialFloor={6}
+        blocks={blocks}
+        windowViewHref={getWindowView(slug) ? `/projects/${slug}/window-view` : undefined}
       />
     </ExplorerShell>
   );
