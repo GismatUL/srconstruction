@@ -4,7 +4,8 @@ import { WindowViewer } from "@/components/tour/WindowViewer";
 import type { WindowView } from "@/lib/data/tour";
 import { useQuery } from "@/lib/useQuery";
 
-/** Client wrapper so the floor link builder (a function) never crosses the server/client boundary. */
+/** Window views exist for single-block projects (Oscar), so floors link to block A.
+ * Client wrapper so the floor link builder (a function) never crosses the server/client boundary. */
 export function WindowViewLoader({
   view,
   projectName,
@@ -25,7 +26,7 @@ export function WindowViewLoader({
       view={view}
       projectName={projectName}
       backHref={hasExplorer ? explorer : `/projects/${projectSlug}`}
-      floorHref={(f) => (hasExplorer ? `${explorer}/floors/${f}` : `/consultation?project=${encodeURIComponent(projectName)}`)}
+      floorHref={(f) => (hasExplorer ? `${explorer}/a/${f}` : `/consultation?project=${encodeURIComponent(projectName)}`)}
       initialFloor={initialFloor}
     />
   );

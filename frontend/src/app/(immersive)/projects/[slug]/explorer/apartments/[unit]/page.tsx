@@ -6,90 +6,109 @@ import { DrawingPanel, ExplorerShell } from "@/components/explorer/ExplorerShell
 import { AvailabilityBadge, TourBadge } from "@/components/ui/Badges";
 import { ButtonLink, buttonClass } from "@/components/ui/Button";
 import { Reveal } from "@/components/ui/Reveal";
-import { apartments, getApartment, pad2 } from "@/lib/data/oscar";
-import { getProject, projects } from "@/lib/data/projects";
+import { allApartments, explorerHref, explorerSlugs, getApartment, getExplorer, getFloor, pad2 } from "@/lib/data/explorer";
+import { getProject } from "@/lib/data/projects";
 import { getTour, getWindowView } from "@/lib/data/tour";
 import { asset } from "@/lib/asset";
 
 type Params = Promise<{ slug: string; unit: string }>;
 
+export const dynamicParams = false;
+
 export function generateStaticParams() {
-  return projects.filter((p) => p.explorer).flatMap((p) => apartments.map((a) => ({ slug: p.slug, unit: a.id })));
+  return explorerSlugs().flatMap((slug) => allApartments(getExplorer(slug)!).map((a) => ({ slug, unit: a.id })));
 }
 
 export async function generateMetadata({ params }: { params: Params }): Promise<Metadata> {
   const { slug, unit } = await params;
   const project = getProject(slug);
-  const apt = getApartment(unit);
-  return project && apt ? { title: `${project.name} · Apartment ${apt.id}` } : {};
+  const ex = getExplorer(slug);
+  const apt = ex && getApartment(ex, unit);
+  return project && apt ? { title: `${project.name} · Apartment ${apt.no} (Block ${apt.block})` } : {};
 }
 
 export default async function ApartmentPage({ params }: { params: Params }) {
   const { slug, unit } = await params;
   const project = getProject(slug);
-  const apt = getApartment(unit);
-  if (!project?.explorer || !apt) notFound();
+  const ex = getExplorer(slug);
+  const apt = ex && getApartment(ex, unit);
+  const floor = ex && apt && getFloor(ex, apt.block, apt.floor);
+  if (!project || !ex || !apt || !floor) notFound();
 
-  const base = `/projects/${project.slug}/explorer`;
-  const idx = apartments.findIndex((a) => a.id === apt.id);
-  const prev = apartments[idx - 1];
-  const next = apartments[idx + 1];
+  const multi = ex.blocks.length > 1;
+  const floorHref = explorerHref.floor(slug, apt.block, apt.floor);
+  const floorLabel = `${multi ? `Block ${apt.block} · ` : ""}Floor ${pad2(apt.floor)}`;
+  const idx = floor.apartments.findIndex((a) => a.id === apt.id);
+  const prev = floor.apartments[idx - 1];
+  const next = floor.apartments[idx + 1];
   const tour = apt.tourId ? getTour(apt.tourId) : undefined;
-  const windowView = getWindowView(project.slug);
+  const windowView = getWindowView(slug);
   const sold = apt.availability === "sold";
   const inquiry = `/consultation?project=${encodeURIComponent(project.name)}&apartment=${apt.id}`;
+  const { width: pw, height: ph } = floor.planSize;
 
   return (
     <ExplorerShell
-      projectSlug={project.slug}
+      projectSlug={slug}
       projectName={project.name}
       step={3}
-      back={{ href: `${base}/floors/${apt.floor}`, label: `Floor ${pad2(apt.floor)}` }}
+      back={{ href: floorHref, label: floorLabel }}
       meta={`${project.name} / Block ${apt.block}   •   03 / 03`}
-      title={`Apartment ${apt.id}`}
+      title={`Apartment ${apt.no}`}
       text={`Block ${apt.block} · Floor ${pad2(apt.floor)} · ${project.name}, ${project.district.split(",")[0]}`}
-      stepHrefs={{ building: base, floor: `${base}/floors/${apt.floor}`, apartment: `${base}/apartments/${apt.id}` }}
+      stepHrefs={{ building: explorerHref.building(slug), floor: floorHref, apartment: explorerHref.apartment(slug, apt.id) }}
     >
       <div className="grid gap-5 lg:grid-cols-[minmax(0,1fr)_292px]">
         <DrawingPanel
-          label={`${apt.id} / Unit plan`}
+          label={`№ ${apt.no} / ${apt.plan ? "Unit plan" : "Position on the floor"}`}
           project={project.name}
-          caption={<span>Original unit drawing · confirm dimensions with SR.</span>}
+          caption={<span>{apt.plan ? "Original unit drawing · confirm dimensions with SR." : "Unit drawing not published yet · highlighted on the floor plan."}</span>}
         >
-          <div className="relative aspect-[840/480] w-full bg-white">
-            <Image src={apt.plan} alt={`Apartment ${apt.id} plan`} fill sizes="(min-width: 1024px) 840px, 100vw" className="object-contain p-4" />
-          </div>
+          {apt.plan ? (
+            <div className="relative aspect-[840/560] w-full bg-white">
+              <Image src={apt.plan} alt={`Apartment ${apt.no} plan`} fill sizes="(min-width: 1024px) 840px, 100vw" className="object-contain p-4" />
+            </div>
+          ) : (
+            <div className="flex justify-center bg-white">
+              <div className={`relative w-full ${ph > pw ? "max-w-[460px]" : ""}`} style={{ aspectRatio: `${pw} / ${ph}` }}>
+                {floor.plan && <Image src={floor.plan} alt={`${floorLabel} plan`} fill sizes="840px" className="object-contain" />}
+                <svg viewBox={`0 0 ${pw} ${ph}`} preserveAspectRatio="none" className="absolute inset-0 h-full w-full" aria-hidden>
+                  <polygon points={apt.polygon} fill="rgba(217,183,141,0.55)" stroke="#172923" strokeWidth={3} vectorEffect="non-scaling-stroke" />
+                </svg>
+              </div>
+            </div>
+          )}
         </DrawingPanel>
 
         <aside className="h-fit space-y-[10px] bg-cream p-[18px]">
-          <p className="text-[10px] font-semibold uppercase tracking-[0.1em] text-gray">Unit {apt.id} / Details</p>
+          <p className="text-[10px] font-semibold uppercase tracking-[0.1em] text-gray">Apartment {apt.no} / Details</p>
           <p className="font-serif text-[50px] leading-none">{apt.area} m²</p>
           <p className="text-[15px] font-semibold">
-            {apt.rooms} {apt.rooms === 1 ? "room" : "rooms"} &nbsp; / &nbsp; Block {apt.block}
+            {apt.rooms} {apt.rooms === 1 ? "room" : "rooms"} &nbsp; / &nbsp; Block {apt.block} &nbsp; / &nbsp; Floor {pad2(apt.floor)}
           </p>
           <AvailabilityBadge value={apt.availability} />
           <hr className="border-line" />
           <p className="text-[13px] text-gray">
             {sold
-              ? "This apartment is shown for reference. Ask the team about similar homes."
-              : "Ask the team about pricing, payment options and a viewing."}
+              ? "This apartment is sold. Ask the team about similar homes."
+              : "Ask the team about the price, cash or mortgage options and a viewing."}
           </p>
           <div className="flex flex-col items-start gap-2">
             <ButtonLink href={inquiry} className="min-h-11">
-              {sold ? "Ask about similar homes" : "Ask about this home"}
+              {sold ? "Ask about similar homes" : "Request this apartment"}
             </ButtonLink>
-            <Link href={`${base}/floors/${apt.floor}`} className={buttonClass("outline", "min-h-11")}>
-              Back to floor {pad2(apt.floor)}
+            <Link href={floorHref} className={buttonClass("outline", "min-h-11")}>
+              Back to {floorLabel.toLowerCase()}
             </Link>
             <div className="flex gap-1.5">
               {prev && (
-                <Link href={`${base}/apartments/${prev.id}`} className={buttonClass("outline", "min-h-11")}>
-                  ← {prev.id}
+                <Link href={explorerHref.apartment(slug, prev.id)} className={buttonClass("outline", "min-h-11")}>
+                  ← № {prev.no}
                 </Link>
               )}
               {next && (
-                <Link href={`${base}/apartments/${next.id}`} className={buttonClass("outline", "min-h-11")}>
-                  {next.id} →
+                <Link href={explorerHref.apartment(slug, next.id)} className={buttonClass("outline", "min-h-11")}>
+                  № {next.no} →
                 </Link>
               )}
             </div>
@@ -104,7 +123,7 @@ export default async function ApartmentPage({ params }: { params: Params }) {
               <div className="space-y-[10px] p-[18px]">
                 <TourBadge />
                 <h2 className="font-serif text-[31px]">Virtual tour</h2>
-                <p className="text-[15px] text-gray">Walk through the {apt.id} layout in an illustrative 360° tour.</p>
+                <p className="text-[15px] text-gray">Walk through the {apt.no} layout in an illustrative 360° tour.</p>
               </div>
               <Link href={`/projects/${project.slug}/tour`} className="group relative block aspect-[812/238] overflow-hidden">
                 <Image

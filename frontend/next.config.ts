@@ -20,6 +20,8 @@ const nextConfig: NextConfig = {
   images: {
     unoptimized: isPages,
     formats: ["image/avif", "image/webp"],
+    // Facades and plans are served from the SR media server (see src/lib/media.ts)
+    remotePatterns: [{ protocol: "https", hostname: "srdevelopment.az" }, { protocol: "https", hostname: "srconstruction.az" }],
   },
 };
 

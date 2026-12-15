@@ -34,28 +34,6 @@ export interface Project {
 
 export type Availability = "available" | "reserved" | "sold";
 
-export interface Apartment {
-  /** Stable unit id, e.g. "A38". */
-  id: string;
-  floor: number;
-  block: string;
-  area: number;
-  rooms: number;
-  availability: Availability;
-  plan: string;
-  /** SVG points of the unit on its floor-plan image (FLOOR_PLAN coordinate space). */
-  planPolygon?: string;
-  /** Id of an illustrative 360° tour for this unit, if one exists. */
-  tourId?: string;
-}
-
-export interface Floor {
-  number: number;
-  plan: string;
-  /** SVG points in the 760×617 elevation drawing space. */
-  facadePolygon: string;
-}
-
 export interface JournalSection {
   heading: string;
   body: string;
