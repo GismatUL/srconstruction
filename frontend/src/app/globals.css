@@ -74,19 +74,18 @@
   transform: none;
 }
 
-/* Image mask reveal + settle */
-.img-reveal {
-  clip-path: inset(0 0 100% 0);
-  transition: clip-path 1s var(--ease-sr);
-}
+/* Image mask reveal + settle.
+   The mask sits on the child, not on the observed element: IntersectionObserver treats an
+   element fully hidden by its own clip-path as not visible, so it would never reveal. */
 .img-reveal > * {
+  clip-path: inset(0 0 100% 0);
   transform: scale(1.08);
-  transition: transform 1.4s var(--ease-sr);
-}
-.img-reveal.is-visible {
-  clip-path: inset(0 0 0 0);
+  transition:
+    clip-path 1s var(--ease-sr),
+    transform 1.4s var(--ease-sr);
 }
 .img-reveal.is-visible > * {
+  clip-path: inset(0 0 0 0);
   transform: scale(1);
 }
 
