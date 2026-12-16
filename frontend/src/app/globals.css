@@ -102,6 +102,18 @@
   animation: kenburns 9s var(--ease-sr) both;
 }
 
+/* Hero photo scrim: dark on the text side and along the bottom, clear over the buildings. */
+.hero-scrim {
+  background:
+    linear-gradient(90deg, rgba(16, 32, 28, 0.78) 0%, rgba(16, 32, 28, 0.5) 38%, rgba(16, 32, 28, 0) 72%),
+    linear-gradient(180deg, rgba(16, 32, 28, 0.3) 0%, rgba(16, 32, 28, 0) 30%, rgba(16, 32, 28, 0.2) 60%, rgba(16, 32, 28, 0.9) 100%);
+}
+@media (max-width: 767px) {
+  .hero-scrim {
+    background: linear-gradient(180deg, rgba(16, 32, 28, 0.35) 0%, rgba(16, 32, 28, 0.45) 40%, rgba(16, 32, 28, 0.92) 100%);
+  }
+}
+
 /* Hero line-by-line */
 @keyframes rise {
   from {
