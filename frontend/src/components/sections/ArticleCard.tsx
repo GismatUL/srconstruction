@@ -4,10 +4,18 @@ import { categoryLabels, formatDate } from "@/lib/data/journal";
 import type { Article } from "@/lib/types";
 import { Reveal } from "@/components/ui/Reveal";
 
-export function ArticleCard({ article, delay = 0, wide = false }: { article: Article; delay?: number; wide?: boolean }) {
+interface ArticleCardProps {
+  article: Article;
+  delay?: number;
+  wide?: boolean;
+  /** Overrides the default image ratio. */
+  imageAspect?: string;
+}
+
+export function ArticleCard({ article, delay = 0, wide = false, imageAspect }: ArticleCardProps) {
   return (
     <Reveal delay={delay} className="group relative flex flex-col gap-[11px] border-b border-line pb-5">
-      <div className={`relative overflow-hidden bg-cream ${wide ? "aspect-[1140/235]" : "aspect-[559/258]"}`}>
+      <div className={`relative overflow-hidden bg-cream ${imageAspect ?? (wide ? "aspect-[1140/235]" : "aspect-[559/258]")}`}>
         <Image
           src={article.image}
           alt=""

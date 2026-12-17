@@ -9,18 +9,23 @@ interface ProjectCardProps {
   showStatus?: boolean;
   delay?: number;
   imageAspect?: string;
+  className?: string;
+  sizes?: string;
 }
 
-export function ProjectCard({ project, showStatus = false, delay = 0, imageAspect = "aspect-[559/386]" }: ProjectCardProps) {
+export function ProjectCard({ project, showStatus = false, delay = 0, imageAspect = "aspect-[559/386]",
+  className = "",
+  sizes = "(min-width: 768px) 50vw, 100vw",
+}: ProjectCardProps) {
   const tourHref = project.tourId ? `/projects/${project.slug}/tour` : undefined;
   return (
-    <Reveal delay={delay} className="group relative flex flex-col gap-[11px] border-b border-line pb-5">
+    <Reveal delay={delay} className={`group relative flex flex-col gap-[11px] border-b border-line pb-5 ${className}`}>
       <div className={`relative overflow-hidden bg-cream ${imageAspect}`}>
         <Image
           src={project.cardImage}
           alt={`${project.name}, ${project.district}`}
           fill
-          sizes="(min-width: 768px) 50vw, 100vw"
+          sizes={sizes}
           className="object-cover transition-transform duration-[900ms] ease-[var(--ease-sr)] group-hover:scale-[1.04]"
         />
         <span className="absolute bottom-4 left-4 translate-y-2 rounded-[3px] bg-paper px-3 py-2 text-[12px] font-semibold opacity-0 transition-all duration-300 group-hover:translate-y-0 group-hover:opacity-100">
